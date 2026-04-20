@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wordle</title>
+</head>
+<body>
+
+  <h1>Wordle</h1>
+  <a href="fromscratch.html">Go to Memory Page</a>
+  <br>
+  <br>
+  <a href="index.html">Go to Resumé</a>
+  <p>Guess the 5-letter word. You have 6 tries.</p>
+  <p>Green = right letter, right spot. Yellow = right letter, wrong spot. Gray = not in word.</p>
+
+  <div id="board"></div>
+  <br>
+  <input type="text" id="guessInput" maxlength="5" placeholder="Type a 5-letter word">
+  <button onclick="submitGuess()">Submit</button>
+  <p id="message"></p>
+
+  <script>
+    const words = ["crane","slate","brave","globe","shelf","swift","blaze","crisp","fancy","raven","thyme","vivid","waltz","abbey","chasm","elder","gloom","haunt","lemon","mourn","prowl","rhyme","sniff","vapor","yearn","zebra","brine","choir","drown","ember","groan","horse","jumpy","manor","olive","queen","robot","scout","viola","witch","yield","acorn","elbow","fetch","image","mouth","novel","plume","rouse","strip","tango","verge","whirl","bliss","chunk","debut","flick","graze","hover","ivory","magic","occur","plaza","rebut","spawn","taste","vault","waste","bench","depot","envoy","fraud","husky","juice","kayak","nudge","pinch","reuse","slope","troll","vouch","wrath","cinch","depth","floss","hippo","tiger","vague","boxer","comet","erase","guava","hedge","maybe","niche","quart","towel"];
+
+    const secret = words[Math.floor(Math.random() * words.length)].toUpperCase();
+    let attempts = 0;
+    const maxAttempts = 6;
+
+    function submitGuess() {
+      const input = document.getElementById("guessInput");
+      const message = document.getElementById("message");
+      const guess = input.value.toUpperCase().trim();
+
+      if (guess.length !== 5) {
+        message.textContent = "Please enter a 5-letter word.";
+        return;
+      }
+
+      if (attempts >= maxAttempts) {
+        message.textContent = "No more guesses!";
+        return;
+      }
+
+      const row = document.createElement("div");
+
+      for (let i = 0; i < 5; i++) {
+        const box = document.createElement("span");
+        box.textContent = guess[i];
+        box.style.padding = "6px 10px";
+        box.style.marginRight = "4px";
+        box.style.border = "1px solid black";
+        box.style.display = "inline-block";
+        box.style.width = "20px";
+        box.style.textAlign = "center";
+
+        if (guess[i] === secret[i]) {
+          box.style.backgroundColor = "green";
+          box.style.color = "white";
+        } else if (secret.includes(guess[i])) {
+          box.style.backgroundColor = "yellow";
+        } else {
+          box.style.backgroundColor = "gray";
+          box.style.color = "white";
+        }
+
+        row.appendChild(box);
+      }
+
+      document.getElementById("board").appendChild(row);
+      attempts++;
+      input.value = "";
+
+      if (guess === secret) {
+        message.textContent = "You got it!";
+        input.disabled = true;
+      } else if (attempts >= maxAttempts) {
+        message.textContent = "Game over! The word was " + secret + ".";
+      }
+    }
+    document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    submitGuess();
+  }
+});
+  </script>
+
+</body>
+</html>

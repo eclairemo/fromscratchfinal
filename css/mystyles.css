@@ -1,0 +1,36 @@
+p{
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#top{
+    text-decoration: underline;
+}
+
+.emphasizedText{
+    font-style: italic;
+    color:darkred
+}
+
+body{
+    background-color:floralwhite;
+    color: darkslategrey;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+    border: 5px solid black;
+    margin: 20px;
+    padding: 20px;
+}
+a{
+    border: 2px solid black;
+    margin: 5px;
+    padding: 5px;
+
+
+}
+.section {
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid darkslategrey;
+    max-width: 700px;
+}
